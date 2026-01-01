@@ -1,0 +1,226 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.sponsorsSection {
+    min-height: 100vh;
+    background: black;
+    color: white;
+    padding: 150px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bgPattern {
+    @include absolute-fill;
+    background-image: radial-gradient(circle at 80% 20%, rgba(144, 0, 255, 0.15) 0%, transparent 40%);
+    z-index: 0;
+}
+
+.title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 4rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 10;
+
+    span {
+        color: #D4AF37;
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 10;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+// Left Side: List
+.sponsorList {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.tierGroup {
+    margin-bottom: 2rem;
+}
+
+.tierTitle {
+    font-family: 'Orbitron', sans-serif;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.sponsorItem {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    padding: 10px 0;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+    position: relative;
+
+    &:hover,
+    &.active {
+        opacity: 1;
+        color: #D4AF37;
+        padding-left: 20px;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 2px;
+        background: #D4AF37;
+        transition: width 0.3s ease;
+    }
+
+    &:hover::before,
+    &.active::before {
+        width: 15px;
+    }
+}
+
+// Right Side: Display
+.displayArea {
+    position: relative;
+    height: 600px;
+    border: 1px solid #D4AF37;
+    background: rgba(20, 20, 30, 0.8);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+
+    // "Decorations"
+    &::before {
+        // Corner bracket
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 40px;
+        height: 40px;
+        border-top: 3px solid #D4AF37;
+        border-left: 3px solid #D4AF37;
+    }
+
+    &::after {
+        // Corner bracket
+        content: '';
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        border-bottom: 3px solid #D4AF37;
+        border-right: 3px solid #D4AF37;
+    }
+}
+
+.holoLogo {
+    width: 250px;
+    height: 250px;
+    background: black;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    border: 2px dashed #444;
+    position: relative;
+
+    img {
+        width: 80%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+
+    // Rotating ring
+    &::before {
+        content: '';
+        @include absolute-fill;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: #D4AF37;
+        border-bottom-color: #9000ff;
+        animation: rotate 10s linear infinite;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.holoInfo {
+    opacity: 0; // Handled by gsap
+}
+
+.sName {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.sDesc {
+    font-family: 'Rajdhani', sans-serif;
+    color: #ccc;
+    font-size: 1.2rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.sTier {
+    display: inline-block;
+    padding: 5px 15px;
+    background: #D4AF37;
+    color: black;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+@include respond-to(tablet) {
+    .displayArea {
+        height: auto;
+        min-height: 400px;
+    }
+}

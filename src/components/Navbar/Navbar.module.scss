@@ -1,0 +1,149 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    height: 70px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+
+    // Style: Floating Glass Pill
+    background: rgba(10, 10, 15, 0.95); // High opacity for performance (less repainting than blur)
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    transition: all 0.3s ease;
+
+    &.scrolled {
+        width: 95%; // Slight expand on scroll? Or shrink. Let's keep it consistent.
+        top: 10px;
+        background: #000; // Solid black on scroll for max readability
+        border-color: #D4AF37;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+
+    img {
+        height: 55px;
+        width: auto;
+    }
+
+    span {
+        font-family: 'Cinzel Decorative', cursive;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+
+        strong {
+            color: #D4AF37;
+        }
+    }
+}
+
+.navLinks {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+
+    @include respond-to(tablet) {
+        display: none; // Hamburger handling needed? Will just hide for now and focus on desktop 'unique' feel
+    }
+}
+
+.navItem {
+    position: relative;
+    font-family: 'Rajdhani', sans-serif;
+    color: #ccc;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    padding: 5px 0;
+
+    &:hover {
+        color: #D4AF37;
+    }
+
+    // Magnetic Underline
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #D4AF37;
+        transition: width 0.3s ease;
+    }
+
+    &:hover::after,
+    &.active::after {
+        width: 100%;
+    }
+}
+
+.loginBtn {
+    background: linear-gradient(135deg, #D4AF37, #996e00);
+    color: black;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+    }
+}
+
+// Mobile Menu
+.mobileMenuBtn {
+    display: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    @include respond-to(tablet) {
+        display: block;
+    }
+}
+
+.mobileDropdown {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    left: 0;
+    background: rgba(10, 10, 15, 0.98);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+
+    // Animation handled by JS/CSS class toggling usually, but simple here
+}

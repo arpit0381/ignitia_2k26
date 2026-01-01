@@ -1,0 +1,254 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.scanlines {
+    @include absolute-fill;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 50%, transparent 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+// The Main Reactor
+.reactorContainer {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.core {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #fff, #D4AF37, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 50px #D4AF37, 0 0 100px #D4AF37;
+    transform: scale(0); // Starts small
+    z-index: 5;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 20px rgba(144, 0, 255, 0.4);
+}
+
+.ring1 {
+    width: 200px;
+    height: 200px;
+    border-top: 4px solid #9000ff;
+    border-bottom: 4px solid #9000ff;
+    animation: spin 4s linear infinite;
+}
+
+.ring2 {
+    width: 260px;
+    height: 260px;
+    border-left: 2px solid #D4AF37;
+    border-right: 2px solid #D4AF37;
+    animation: spinReverse 6s linear infinite;
+}
+
+.ring3 {
+    width: 300px;
+    height: 300px;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    animation: spin 10s linear infinite;
+}
+
+// HUD Elements
+.hudTop,
+.hudBottom {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 20%;
+        height: 100%;
+        background: #D4AF37;
+        animation: scanX 2s ease-in-out infinite alternate;
+    }
+}
+
+.hudTop {
+    top: -50px;
+}
+
+.hudBottom {
+    bottom: -50px;
+}
+
+// Progress Text
+.statusContainer {
+    margin-top: 4rem;
+    text-align: center;
+    z-index: 20;
+}
+
+.percent {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    color: white;
+    font-weight: 700;
+    display: block;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.statusText {
+    font-family: 'Rajdhani', sans-serif;
+    color: #D4AF37;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+// Animations
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinReverse {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes scanX {
+    0% {
+        left: 0;
+        width: 10%;
+    }
+
+    50% {
+        width: 50%;
+        opacity: 0.5;
+    }
+
+    100% {
+        left: 90%;
+        width: 10%;
+    }
+}
+
+// Glitch effect class
+.glitch {
+    position: relative;
+
+    &::before,
+    &::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+    }
+
+    &::before {
+        left: 2px;
+        text-shadow: -1px 0 #ff00c1;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim 5s infinite linear alternate-reverse;
+    }
+
+    &::after {
+        left: -2px;
+        text-shadow: -1px 0 #00fff9;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim2 5s infinite linear alternate-reverse;
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(30px, 9999px, 10px, 0);
+    }
+
+    20% {
+        clip: rect(80px, 9999px, 90px, 0);
+    }
+
+    40% {
+        clip: rect(10px, 9999px, 50px, 0);
+    }
+
+    60% {
+        clip: rect(40px, 9999px, 20px, 0);
+    }
+
+    80% {
+        clip: rect(70px, 9999px, 90px, 0);
+    }
+
+    100% {
+        clip: rect(20px, 9999px, 60px, 0);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(10px, 9999px, 80px, 0);
+    }
+
+    20% {
+        clip: rect(50px, 9999px, 10px, 0);
+    }
+
+    40% {
+        clip: rect(90px, 9999px, 60px, 0);
+    }
+
+    60% {
+        clip: rect(20px, 9999px, 40px, 0);
+    }
+
+    80% {
+        clip: rect(60px, 9999px, 10px, 0);
+    }
+
+    100% {
+        clip: rect(30px, 9999px, 90px, 0);
+    }
+}

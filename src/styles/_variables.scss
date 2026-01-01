@@ -1,0 +1,35 @@
+// Colors
+$color-bg: #0a0a0a;
+$color-black: #000000;
+$color-text: #ffffff;
+$color-text-muted: #888888;
+$color-accent-primary: #ff2a6d; // Vibrant Pink
+$color-accent-secondary: #05d9e8; // Electric Blue
+$color-accent-tertiary: #d1f7ff; // Soft Blue White
+
+// Gradients
+$gradient-main: linear-gradient(45deg, $color-accent-primary, $color-accent-secondary);
+
+// Fonts
+$font-main: 'Inter', sans-serif;
+$font-display: 'Oswald', sans-serif;
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1440px;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 4rem;
+$spacing-xl: 8rem;
+
+// Z-indices
+$z-back: -1;
+$z-base: 1;
+$z-nav: 100;
+$z-modal: 200;
+$z-preloader: 9999;

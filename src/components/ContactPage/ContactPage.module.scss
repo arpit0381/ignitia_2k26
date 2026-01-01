@@ -1,0 +1,281 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.contactSection {
+    min-height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 100px 20px;
+}
+
+.bgHexGrid {
+    @include absolute-fill;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-opacity='0.05' fill='%239000ff' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    z-index: 0;
+    animation: bgScroll 60s linear infinite;
+}
+
+@keyframes bgScroll {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 1000px 1000px;
+    }
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+        margin-top: 50px;
+    }
+}
+
+// Left Side: 3D Hologram
+.visualSide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.holoGlobe {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+
+    @include respond-to(mobile) {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+.globeGrid {
+    @include absolute-fill;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: radial-gradient(circle at 30% 30%, rgba(144, 0, 255, 0.2), transparent 70%);
+    box-shadow: 0 0 50px rgba(144, 0, 255, 0.3) inset;
+    animation: rotateGlobe 20s linear infinite;
+
+    // Add "Meridians" manually via multiple shadows or pseudo? Keeping simple for perf.
+    &::before {
+        content: '';
+        @include absolute-fill;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        transform: rotateX(60deg);
+    }
+
+    &::after {
+        content: '';
+        @include absolute-fill;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        transform: rotateY(60deg);
+    }
+}
+
+@keyframes rotateGlobe {
+    from {
+        transform: rotateY(0deg) rotateX(10deg);
+    }
+
+    to {
+        transform: rotateY(360deg) rotateX(10deg);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #D4AF37;
+    width: 140%;
+    height: 60%;
+    opacity: 0.6;
+    animation: spinRing 8s linear infinite reverse;
+}
+
+@keyframes spinRing {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+// Right Side: Terminal Form
+.formSide {
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 3rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+
+    // Scanline overlay
+    &::before {
+        content: '';
+        @include absolute-fill;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+        background-size: 100% 4px;
+        pointer-events: none;
+    }
+
+    // Blinking cursor decoration
+    &::after {
+        content: '▋';
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: #D4AF37;
+        animation: blink 1s step-end infinite;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.terminalHeader {
+    font-family: 'Orbitron', sans-serif;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+
+    h2 {
+        font-size: 2rem;
+        color: white;
+        margin: 0;
+
+        span {
+            color: #D4AF37;
+        }
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.6);
+        font-family: 'Rajdhani', sans-serif;
+        margin-top: 5px;
+    }
+}
+
+.formGrid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.8rem;
+        color: #ccc;
+    }
+
+    input,
+    textarea {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        color: #D4AF37;
+        font-family: 'Courier New', monospace;
+        font-size: 1rem;
+        border-radius: 4px;
+        outline: none;
+        transition: all 0.3s ease;
+
+        &:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+    }
+
+    textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+}
+
+.submitBtn {
+    margin-top: 1rem;
+    padding: 1rem 2rem;
+    background: #D4AF37;
+    color: black;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+
+    &:hover {
+        background: white;
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
+.successMessage {
+    text-align: center;
+    padding: 2rem;
+
+    h3 {
+        color: #D4AF37;
+        font-family: 'Cinzel Decorative';
+        font-size: 2rem;
+    }
+
+    p {
+        color: white;
+        font-family: 'Rajdhani';
+        font-size: 1.2rem;
+    }
+}

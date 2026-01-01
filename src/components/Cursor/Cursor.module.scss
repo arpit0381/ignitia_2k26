@@ -1,0 +1,59 @@
+@import '@/styles/variables';
+
+.cursorWrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: exclusion; // Cool effect over white/colors
+    display: block; // Keep visible
+
+    // Hide on Mobile/Touch devices
+    @media (hover: none) and (pointer: coarse) {
+        display: none;
+    }
+}
+
+.cursorDot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10002;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.cursorOutline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.8); // Gold
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+
+    // Active State (Hovering)
+    &.active {
+        width: 60px;
+        height: 60px;
+        background: rgba(212, 175, 55, 0.1);
+        border-color: #D4AF37;
+        border-width: 2px;
+    }
+
+    &.clicking {
+        width: 30px;
+        height: 30px;
+        background: rgba(212, 175, 55, 0.3);
+    }
+}

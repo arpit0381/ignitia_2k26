@@ -1,0 +1,169 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.gallerySection {
+    position: relative;
+    min-height: 200vh;
+    background: #050505;
+    overflow: hidden;
+    padding: 0 0 100px; // Remove top padding on section, handle in container
+}
+
+.bgPattern {
+    @include absolute-fill;
+    background-image:
+        linear-gradient(rgba(144, 0, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(144, 0, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+}
+
+// Fixed Header Issue: Now Absolute
+.header {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+.title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 5rem;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 0.8;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+
+    span {
+        display: block;
+        font-family: 'Great Vibes', cursive;
+        font-size: 3rem;
+        color: #D4AF37;
+        text-transform: none;
+        margin-bottom: 10px;
+    }
+}
+
+.galleryContainer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding-top: 350px; // Push images down so they don't overlap title initially
+    transform: rotate(-2deg);
+    transform-origin: center 200px; // Pivot near top
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 22vw;
+    will-change: transform;
+
+    @include respond-to(tablet) {
+        // Changed via MultiReplace
+        top: auto;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
+        width: 90%;
+        justify-content: center;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+.imageCard {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.5s ease;
+    filter: grayscale(0.8) contrast(1.1);
+    background: #111; // Fallback
+
+    &:hover {
+        filter: grayscale(0) contrast(1);
+        transform: scale(1.02);
+        border-color: #D4AF37;
+        box-shadow: 0 0 30px rgba(144, 0, 255, 0.3);
+        z-index: 10;
+    }
+}
+
+.img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+// Staggared starting positions
+.col1 {
+    margin-top: 0;
+}
+
+.col2 {
+    margin-top: -10vh;
+}
+
+.col3 {
+    margin-top: 10vh;
+}
+
+.col4 {
+    margin-top: -5vh;
+}
+
+@include respond-to(tablet) {
+    .title {
+        font-size: 3rem;
+
+        span {
+            font-size: 2rem;
+        }
+    }
+
+    .header {
+        top: 80px;
+    }
+
+    .galleryContainer {
+        // Use 2 column grid instead of single stack for better use of space
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex-direction: unset;
+        transform: rotate(0);
+        padding: 250px 20px 100px;
+    }
+
+    .column {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .col2,
+    .col3,
+    .col4 {
+        margin-top: 0;
+    }
+}
+
+@include respond-to(mobile) {
+    .galleryContainer {
+        grid-template-columns: 1fr; // Single column on very small screens
+    }
+}

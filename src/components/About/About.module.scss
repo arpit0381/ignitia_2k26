@@ -1,0 +1,154 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.aboutSection {
+    background: black;
+    padding: 100px 5%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3rem;
+}
+
+// 1. Gradient Title
+.title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 4rem;
+    color: #D4AF37;
+    margin: 0;
+
+    span {
+        background: linear-gradient(90deg, #D4AF37 0%, #ff0055 50%, #9000ff 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    @include respond-to(mobile) {
+        font-size: 2.5rem;
+    }
+}
+
+// 2. Text
+.description {
+    p {
+        font-family: sans-serif;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        max-width: 800px;
+    }
+}
+
+// 3. Quote Box
+.quoteBox {
+    background: rgba(10, 5, 20, 0.8);
+    border-radius: 20px;
+    padding: 3rem 4rem;
+    margin: 2rem 0;
+    position: relative;
+    box-shadow: 0 0 50px rgba(100, 0, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 900px;
+    width: 100%;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: 22px;
+        background: linear-gradient(45deg, transparent, rgba(144, 0, 255, 0.3), transparent);
+        filter: blur(10px);
+    }
+}
+
+.quoteText {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    color: #D4AF37;
+    background: linear-gradient(90deg, #D4AF37, #E0AAFF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    line-height: 1.4;
+
+    @include respond-to(mobile) {
+        font-size: 1.4rem;
+    }
+}
+
+// 4. Stats Row
+.statsRow {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 2rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.iconCircle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(144, 0, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #E0AAFF;
+    background: rgba(144, 0, 255, 0.05);
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: rgba(144, 0, 255, 0.2);
+        box-shadow: 0 0 20px rgba(144, 0, 255, 0.4);
+        transform: scale(1.1);
+        color: white;
+        border-color: #D4AF37;
+    }
+}
+
+.statValue {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+
+    background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    // -webkit-text-fill-color: transparent; 
+}
+
+.statLabel {
+    font-family: 'Rajdhani', sans-serif;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 1rem;
+    margin: 0;
+}

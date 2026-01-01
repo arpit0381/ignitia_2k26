@@ -1,0 +1,103 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.loginSection {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.bgVideo {
+    @include absolute-fill;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.loginCard {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 450px;
+    background: rgba(20, 20, 30, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+.title {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #D4AF37;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.inputGroup {
+    margin-bottom: 1.5rem;
+    text-align: left;
+
+    label {
+        display: block;
+        font-family: 'Orbitron', sans-serif;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: 2px;
+    }
+
+    input {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.1rem;
+        outline: none;
+        transition: all 0.3s ease;
+
+        &:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+    }
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: linear-gradient(90deg, #D4AF37, #b8860b);
+    border: none;
+    border-radius: 8px;
+    color: black;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+}
+
+.footer {
+    margin-top: 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+
+    a {
+        color: #D4AF37;
+        text-decoration: underline;
+    }
+}

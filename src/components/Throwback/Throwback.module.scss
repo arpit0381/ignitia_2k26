@@ -1,0 +1,97 @@
+@import '@/styles/variables';
+@import '@/styles/mixins';
+
+.throwbackSection {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #1a0b1e 0%, #000000 100%); // Deep purple to black
+    overflow: hidden;
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+// Animated Stars Background
+.bgPattern {
+    @include absolute-fill;
+    z-index: 1;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.3;
+    animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0.5;
+        transform: translateY(-10px);
+    }
+}
+
+.title {
+    font-family: 'Cinzel Decorative', cursive; // Switched to the more readable, premium font
+    font-size: 6rem; // Bigger
+    color: #FFD700; // Bright Gold
+    margin-bottom: 50px;
+    z-index: 2;
+    text-align: center;
+    position: relative;
+
+    // Strong Glow Effect
+    text-shadow:
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(255, 215, 0, 0.5),
+        0 0 40px rgba(255, 215, 0, 0.3);
+
+    @include respond-to(mobile) {
+        font-size: 3.5rem;
+    }
+}
+
+.collageContainer {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2; // Above background
+}
+
+.photoCard {
+    position: absolute;
+    border: 4px solid #fff; // Thicker border
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    background: #000;
+
+    // Gold Border variation
+    border-color: #D4AF37;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &:hover {
+        z-index: 100;
+        border-color: #fff;
+        box-shadow: 0 0 30px #D4AF37;
+    }
+}
